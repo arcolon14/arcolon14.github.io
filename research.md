@@ -2,6 +2,9 @@
 layout: default
 title : Research
 navbar_title: Research
+description: >-
+  Research by Angel G. Rivera-Colón at the interface of bioinformatics methods,
+  empirical evolutionary genomics, and theoretical population genetics.
 ---
 
 <div class="card border-0 shadow-sm bg-white mb-3" markdown="1"><div class="card-body p-4 p-md-5" markdown="1">

@@ -14,11 +14,39 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://arcolon14.github.io" # needed for link previews, canonical links, and the sitemap
+
+# Search engine and link-preview metadata (jekyll-seo-tag)
+title: "Angel G. Rivera-Colón"
+description: >-
+  Angel G. Rivera-Colón, Ph.D., is an evolutionary genomicist and postdoctoral
+  researcher at the University of Oregon working on population genomics,
+  comparative genomics, and bioinformatics methods in non-model organisms.
+author: "Angel G. Rivera-Colón"
+lang: en_US
+twitter:
+  card: summary # square preview with the portrait, used by Bluesky, Slack, etc. too
+social:
+  name: "Angel G. Rivera-Colón"
+  links:
+    - https://orcid.org/0000-0001-9097-3241
+    - https://scholar.google.com/citations?user=7yec5K8AAAAJ
+    - https://github.com/arcolon14
+    - https://bsky.app/profile/arcolon14.bsky.social
+
+# Default preview image for every page
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/photos/profile.jpg
 
 # Build settings
 markdown: kramdown
 plugins:
   - jekyll-email-protect
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
