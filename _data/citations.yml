@@ -6,26 +6,102 @@ total: 1938
 h_index: 13
 i10_index: 14
 works:
-  10.1111/mec.15253: 1442
-  10.1534/genetics.120.303059: 8
-  10.7717/peerj.10896: 24
-  10.1111/2041-210x.13562: 90
-  10.1093/jhered/esab017: 17
-  10.1111/1755-0998.13163: 64
-  10.1098/rspb.2022.0052: 12
-  10.1007/978-1-0716-2313-8_7: 85
-  10.1038/s41467-022-31280-w: 29
-  10.3390/genes14061196: 15
-  10.1093/molbev/msad029: 23
-  10.1093/jhered/esac065: 18
-  10.1111/1755-0998.13800: 43
-  10.1093/jhered/esad081: 3
-  10.1111/1755-0998.13893: 28
-  10.1093/evolut/qpae076: 16
-  10.1093/gbe/evaf184: 5
-  10.1017/s0025315425000189: 0
-  10.1093/g3journal/jkae267: 4
-  10.64898/2026.05.10.722846: 1
-  10.64898/2026.05.29.728868: 2
-  10.64898/2026.04.27.721231: 1
-  10.1093/g3journal/jkag142: 7
+  10.1111/mec.15253:
+    cited_by: 1442
+    open_access: false
+    free_url: https://www.biorxiv.org/content/biorxiv/early/2019/04/22/615385.full.pdf
+    free_is_pdf: true
+  10.1534/genetics.120.303059:
+    cited_by: 8
+    open_access: false
+    free_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7153931/
+    free_is_pdf: false
+  10.7717/peerj.10896:
+    cited_by: 24
+    open_access: true
+  10.1111/2041-210x.13562:
+    cited_by: 90
+    open_access: true
+    free_url: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/2041-210X.13562
+    free_is_pdf: true
+  10.1093/jhered/esab017:
+    cited_by: 17
+    open_access: false
+  10.1111/1755-0998.13163:
+    cited_by: 64
+    open_access: false
+    free_url: https://www.biorxiv.org/content/biorxiv/early/2019/09/19/775239.full.pdf
+    free_is_pdf: true
+  10.1098/rspb.2022.0052:
+    cited_by: 12
+    open_access: true
+  10.1007/978-1-0716-2313-8_7:
+    cited_by: 85
+    open_access: false
+    free_url: https://www.biorxiv.org/content/biorxiv/early/2021/11/04/2021.11.02.466953.full.pdf
+    free_is_pdf: true
+  10.1038/s41467-022-31280-w:
+    cited_by: 29
+    open_access: true
+    free_url: https://www.nature.com/articles/s41467-022-31280-w.pdf
+    free_is_pdf: true
+  10.3390/genes14061196:
+    cited_by: 15
+    open_access: true
+    free_url: https://www.mdpi.com/2073-4425/14/6/1196/pdf?version=1685957519
+    free_is_pdf: true
+  10.1093/molbev/msad029:
+    cited_by: 23
+    open_access: true
+    free_url: https://academic.oup.com/mbe/article-pdf/40/3/msad029/49420477/msad029.pdf
+    free_is_pdf: true
+  10.1093/jhered/esac065:
+    cited_by: 18
+    open_access: false
+    free_url: https://www.biorxiv.org/content/biorxiv/early/2022/04/05/2022.04.04.487049.full.pdf
+    free_is_pdf: true
+  10.1111/1755-0998.13800:
+    cited_by: 43
+    open_access: true
+  10.1093/jhered/esad081:
+    cited_by: 3
+    open_access: false
+    free_url: https://www.biorxiv.org/content/biorxiv/early/2023/08/02/2023.07.31.551389.full.pdf
+    free_is_pdf: true
+  10.1111/1755-0998.13893:
+    cited_by: 28
+    open_access: true
+    free_url: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1755-0998.13893
+    free_is_pdf: true
+  10.1093/evolut/qpae076:
+    cited_by: 16
+    open_access: true
+    free_url: https://academic.oup.com/evolut/advance-article-pdf/doi/10.1093/evolut/qpae076/57705571/qpae076.pdf
+    free_is_pdf: true
+  10.1093/gbe/evaf184:
+    cited_by: 5
+    open_access: true
+    free_url: https://academic.oup.com/gbe/advance-article-pdf/doi/10.1093/gbe/evaf184/64395987/evaf184.pdf
+    free_is_pdf: true
+  10.1017/s0025315425000189:
+    cited_by: 0
+    open_access: false
+  10.1093/g3journal/jkae267:
+    cited_by: 4
+    open_access: true
+    free_url: https://academic.oup.com/g3journal/advance-article-pdf/doi/10.1093/g3journal/jkae267/60699730/jkae267.pdf
+    free_is_pdf: true
+  10.64898/2026.05.10.722846:
+    cited_by: 1
+    open_access: false
+  10.64898/2026.05.29.728868:
+    cited_by: 2
+    open_access: false
+    free_url: https://www.biorxiv.org/content/biorxiv/early/2026/05/31/2026.05.29.728868.full.pdf
+    free_is_pdf: true
+  10.64898/2026.04.27.721231:
+    cited_by: 1
+    open_access: false
+  10.1093/g3journal/jkag142:
+    cited_by: 7
+    open_access: true

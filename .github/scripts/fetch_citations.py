@@ -3,8 +3,9 @@
 
 Author-level metrics (total citations, h-index, i10-index) come from the
 OpenAlex author record matched by the ORCID iD in _data/profile.yml.
-Per-paper counts are looked up by the `doi` field of each file in
-_publications/, so they do not depend on OpenAlex's author disambiguation.
+Per-paper data (citation count, open-access status, free full-text link) is
+looked up by the `doi` field of each file in _publications/, so it does not
+depend on OpenAlex's author disambiguation.
 
 Usage: python3 .github/scripts/fetch_citations.py [--orcid ID] [--dry-run]
 """
@@ -28,6 +29,9 @@ OUTPUT = ROOT / "_data" / "citations.yml"
 API = "https://api.openalex.org"
 USER_AGENT = "citation-stats-sync (https://github.com/arcolon14/arcolon14.github.io)"
 BATCH = 50  # DOIs per OpenAlex filter query
+# OA statuses where the publisher's own version is free to read. "green" means
+# only a repository or preprint copy is free, so it gets a link but no badge.
+PUBLISHER_OA = {"gold", "diamond", "hybrid", "bronze"}
 
 
 def get_json(url, retries=3):
@@ -52,20 +56,33 @@ def site_dois():
     return dois
 
 
-def work_counts(dois):
-    counts = {}
+def work_info(work, doi):
+    oa = work.get("open_access") or {}
+    best = work.get("best_oa_location") or {}
+    info = {"cited_by": work.get("cited_by_count", 0),
+            "open_access": oa.get("oa_status") in PUBLISHER_OA}
+    url = oa.get("oa_url")
+    # Skip the free link when it is just the DOI the [Paper] link already uses.
+    if url and url.lower() != f"https://doi.org/{doi}":
+        info["free_url"] = url
+        info["free_is_pdf"] = url == best.get("pdf_url")
+    return info
+
+
+def work_data(dois):
+    works = {}
     for i in range(0, len(dois), BATCH):
         chunk = dois[i:i + BATCH]
         query = urllib.parse.urlencode({
             "filter": "doi:" + "|".join(chunk),
-            "select": "doi,cited_by_count",
+            "select": "doi,cited_by_count,open_access,best_oa_location",
             "per-page": 200,
         })
         for work in get_json(f"{API}/works?{query}")["results"]:
             doi = (work.get("doi") or "").lower().replace("https://doi.org/", "")
             if doi:
-                counts[doi] = work.get("cited_by_count", 0)
-    return counts
+                works[doi] = work_info(work, doi)
+    return works
 
 
 def main():
@@ -79,8 +96,8 @@ def main():
     stats = author.get("summary_stats", {})
 
     dois = site_dois()
-    counts = work_counts(dois)
-    missing = [d for d in dois if d not in counts]
+    works = work_data(dois)
+    missing = [d for d in dois if d not in works]
 
     data = {
         "source": "OpenAlex",
@@ -89,7 +106,7 @@ def main():
         "total": author.get("cited_by_count", 0),
         "h_index": stats.get("h_index"),
         "i10_index": stats.get("i10_index"),
-        "works": {d: counts[d] for d in dois if d in counts},
+        "works": {d: works[d] for d in dois if d in works},
     }
 
     print(f"OpenAlex {author['id']}: {data['total']} citations, "
