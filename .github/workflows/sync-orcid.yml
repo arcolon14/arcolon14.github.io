@@ -22,14 +22,20 @@ jobs:
 
       - run: python .github/scripts/sync_orcid.py
 
+      # Runs after the ORCID sync so new publications get counts too.
+      # If OpenAlex is unavailable, the publication sync is still committed.
+      - name: Fetch citation metrics from OpenAlex
+        continue-on-error: true
+        run: python .github/scripts/fetch_citations.py
+
       - name: Commit changes
         run: |
-          git add _publications
+          git add _publications _data/citations.yml
           if git diff --cached --quiet; then
-            echo "No publication changes."
+            echo "No publication or citation changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync publications from ORCID"
+          git commit -m "Sync publications from ORCID and citations from OpenAlex"
           git push

@@ -1,4 +1,5 @@
 {% assign item = include.item %}
+{% assign cited_by = site.data.citations.works[item.doi] %}
 <div class="d-none d-md-block">
     <div class="row no-gutters {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray">
         <div class="col-md-3 col-xl-2 mb-md-0 p-md-3">
@@ -15,6 +16,7 @@
             <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
             
             <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
+                {% if cited_by and cited_by > 0 %}<span class="mr-1" title="Citations counted by OpenAlex"><i class="fas fa-quote-right"></i> Cited by {{ cited_by }}</span>{% endif %}
                 {% for link in item.links %}
                 {% if link[1].url %}
                 <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
@@ -39,6 +41,7 @@
                 <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
                 
                 <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
+                {% if cited_by and cited_by > 0 %}<span class="mr-1" title="Citations counted by OpenAlex"><i class="fas fa-quote-right"></i> Cited by {{ cited_by }}</span>{% endif %}
                     {% for link in item.links %}
                     {% if link[1].url %}
                     <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>

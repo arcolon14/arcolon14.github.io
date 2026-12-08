@@ -8,8 +8,34 @@ body_attr: >-
 
 {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
 
+{% assign cites = site.data.citations %}
+
 <div class="row">
     <div class="col-12 col-lg-10">
+        {% if cites %}
+        <div class="mt-4 p-4 bg-white shadow-sm rounded-xl">
+            <div class="row text-center">
+                <div class="col-4">
+                    <div class="h3 mb-0">{{ cites.total }}</div>
+                    <div class="small text-muted">Citations</div>
+                </div>
+                <div class="col-4">
+                    <div class="h3 mb-0">{{ cites.h_index }}</div>
+                    <div class="small text-muted">h-index</div>
+                </div>
+                <div class="col-4">
+                    <div class="h3 mb-0">{{ cites.i10_index }}</div>
+                    <div class="small text-muted">i10-index</div>
+                </div>
+            </div>
+            <p class="small text-muted text-center mb-0 mt-3">
+                Citation metrics from <a href="{{ cites.profile }}" target="_blank">OpenAlex</a>, updated {{ cites.updated | date: "%B %-d, %Y" }}.
+                Counts are usually somewhat lower than on
+                <a href="https://scholar.google.com/citations?user={{ site.data.profile.gscholar }}" target="_blank">Google Scholar</a>.
+            </p>
+        </div>
+        {% endif %}
+
         {% for year in pubs_by_year %}
         {% assign num_papers = year.items | size %}
         <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
