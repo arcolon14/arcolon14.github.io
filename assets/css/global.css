@@ -115,3 +115,122 @@ div.lazy {
     font-family: Courier, monospace;
 }
 
+
+/* Mobile publication entries (was an inline style) */
+.pub-mobile-bg {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ------------------------------------------------------------------------
+   Light/dark theme
+   <html data-theme="light|dark"> is set by the script in _layouts/default.html,
+   from the navbar toggle or, until that is used, the system setting.
+   ------------------------------------------------------------------------ */
+
+/* Navbar toggle: show the moon in light mode and the sun in dark mode */
+#theme-toggle {
+    cursor: pointer;
+}
+#theme-toggle:focus {
+    box-shadow: none;
+}
+.theme-icon-dark,
+[data-theme="dark"] .theme-icon-light {
+    display: none;
+}
+[data-theme="dark"] .theme-icon-dark {
+    display: inline;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --dm-page: #121417;
+    --dm-surface: #1c1f24;
+    --dm-border: #30353d;
+    --dm-text: #dde1e6;
+    --dm-muted: #9aa3ad;
+    --dm-link: #7ab8ff;
+    --dm-link-hover: #a9d0ff;
+}
+
+/* Page and surfaces */
+[data-theme="dark"] body,
+[data-theme="dark"] .bg-light {
+    background-color: var(--dm-page) !important;
+    color: var(--dm-text);
+}
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .card,
+[data-theme="dark"] .pub-mobile-bg {
+    background-color: var(--dm-surface) !important;
+}
+[data-theme="dark"] .shadow-sm {
+    box-shadow: 0 0.125rem 0.35rem rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Navbar */
+[data-theme="dark"] .navbar.bg-light {
+    background-color: var(--dm-surface) !important;
+}
+[data-theme="dark"] .navbar-light .navbar-brand,
+[data-theme="dark"] .navbar-light .navbar-nav .active > .nav-link,
+[data-theme="dark"] .navbar-light .navbar-nav .nav-link:hover {
+    color: #ffffff;
+}
+[data-theme="dark"] .navbar-light .navbar-nav .nav-link,
+[data-theme="dark"] .navbar-light .navbar-toggler {
+    color: var(--dm-muted);
+}
+[data-theme="dark"] .navbar-light .navbar-toggler {
+    border-color: var(--dm-border);
+}
+
+/* Text, links, and borders */
+[data-theme="dark"] .text-body {
+    color: var(--dm-text) !important;
+}
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .cv-date {
+    color: var(--dm-muted) !important;
+}
+[data-theme="dark"] a {
+    color: var(--dm-link);
+}
+[data-theme="dark"] a:hover {
+    color: var(--dm-link-hover);
+}
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .nav-pills .nav-link.active {
+    color: #ffffff;
+}
+[data-theme="dark"] .border-gray,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] hr {
+    border-color: var(--dm-border) !important;
+}
+
+/* Images with white backgrounds: give them a deliberate light tile */
+[data-theme="dark"] .inline-badge,
+[data-theme="dark"] img[src*="/badges/"] {
+    background-color: #ffffff;
+    border-radius: 3px;
+    padding: 1px;
+}
+[data-theme="dark"] .img-thumbnail {
+    background-color: var(--dm-surface);
+    border-color: var(--dm-border);
+}
+
+/* Tables and code in Markdown pages */
+[data-theme="dark"] table,
+[data-theme="dark"] .table {
+    color: var(--dm-text);
+}
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table th {
+    border-color: var(--dm-border);
+}
+[data-theme="dark"] pre {
+    color: var(--dm-text);
+}

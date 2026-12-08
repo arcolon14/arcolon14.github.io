@@ -15,6 +15,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}">
+    <script>
+        // Set the color theme before the page renders to avoid a flash of the wrong theme.
+        // A choice made with the navbar toggle wins; otherwise follow the system setting.
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem("theme"); } catch (e) {}
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
 </head>
 <body class="bg-light" {{ page.body_attr }}>
     {% include navbar.html %}
@@ -47,6 +59,30 @@
     </script>
     <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
+    <script>
+        // Navbar light/dark toggle. The choice is saved; until one is made, the
+        // site keeps following the system setting, including changes to it.
+        (function () {
+            var root = document.documentElement;
+            var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+            function saved() {
+                try { return localStorage.getItem("theme"); } catch (e) { return null; }
+            }
+            var button = document.getElementById("theme-toggle");
+            if (button) {
+                button.addEventListener("click", function () {
+                    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    root.setAttribute("data-theme", next);
+                    try { localStorage.setItem("theme", next); } catch (e) {}
+                });
+            }
+            if (media && media.addEventListener) {
+                media.addEventListener("change", function (e) {
+                    if (!saved()) root.setAttribute("data-theme", e.matches ? "dark" : "light");
+                });
+            }
+        })();
+    </script>
     <!-- Altmetric donut badges on publication entries (free for personal researcher pages) -->
     <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
 </body>

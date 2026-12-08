@@ -12,6 +12,11 @@
                     <a class="nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
                 </li>
                 {% endfor %}
+                <li class="nav-item">
+                    <button id="theme-toggle" class="nav-link btn btn-link border-0" type="button" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">
+                        <i class="fas fa-moon theme-icon-light"></i><i class="fas fa-sun theme-icon-dark"></i>
+                    </button>
+                </li>
             </ul>
         </div>
     </div>
